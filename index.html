@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+    background:linear-gradient(135deg,#ff5f8f,#ff7eb3,#ffd6a5);
+    display:flex;justify-content:center;align-items:center;
+    min-height:100vh;overflow:hidden;transition:opacity .8s ease;
+}
+.container{
+    width:90%;max-width:700px;background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);border-radius:20px;padding:35px;
+    text-align:center;color:white;box-shadow:0 10px 35px rgba(0,0,0,.25);
+}
+.big-heart{font-size:75px;animation:heartbeat 1s infinite;}
+h1{margin:20px 0;text-shadow:0 0 10px #fff,0 0 20px #ff4d7d;}
+input{width:100%;padding:15px;border:none;border-radius:30px;outline:none;text-align:center;font-size:18px;}
+button{margin-top:20px;padding:15px 35px;border:none;border-radius:30px;background:white;color:#ff4d7d;font-size:18px;font-weight:bold;cursor:pointer;transition:.3s;}
+button:hover{transform:scale(1.05);}
+#main{display:none;}
+.slide{display:none;}
+.slide.active{display:block;}
+.letter-box{
+    margin-top:20px;text-align:left;line-height:1.6;font-size:20px;
+    min-height:200px;max-height:400px;overflow-y:auto;
+    background:linear-gradient(180deg,#fff,#ffe6f0);
+    color:#333;padding:30px;border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.25);
+    font-family:'Dancing Script', cursive;
+    overflow-wrap:break-word;
+}
+.signature{
+    margin-top:30px;text-align:right;font-family:'Great Vibes', cursive;
+    font-size:26px;color:#ff4d7d;
+}
+.heart{position:absolute;animation:float linear infinite;opacity:.85;user-select:none;}
+@keyframes heartbeat{0%,100%{transform:scale(1);}50%{transform:scale(1.18);}}
+@keyframes float{from{transform:translateY(110vh);opacity:1;}to{transform:translateY(-120vh);opacity:0;}}
+</style>
+</head>
+<body>
+
+<div id="login" class="container">
+<div class="big-heart">❤️</div>
+<h1>Only My Love Can Open This</h1>
+<p>Enter our special password</p>
+<input id="password" type="password" placeholder="Password">
+<button onclick="unlock()">Open My Heart 💖</button>
+</div>
+
+<div id="main" class="container">
+<div class="big-heart">💖</div>
+<h1>Happy Monthsary, My Love ❤️</h1>
+
+<div id="slide1" class="slide active"><div id="letter1" class="letter-box"></div><button onclick="nextSlide(2)">Next ➡️</button></div>
+<div id="slide2" class="slide"><div id="letter2" class="letter-box"></div><button onclick="nextSlide(3)">Next ➡️</button></div>
+<div id="slide3" class="slide"><div id="letter3" class="letter-box"></div><button onclick="nextSlide(4)">Next ➡️</button></div>
+<div id="slide4" class="slide"><div id="letter4" class="letter-box"></div><button onclick="nextSlide(5)">Next ➡️</button></div>
+<div id="slide5" class="slide"><div id="letter5" class="letter-box"></div><button onclick="nextSlide(6)">Next ➡️</button></div>
+<div id="slide6" class="slide"><div id="letter6" class="letter-box"></div><button onclick="restart()">Restart 🔄</button></div>
+</div>
+
+<script>
+const PASSWORD = "0419";
+
+// Store all messages in one object
+const messages = {
+  1: `Hi Baby ❤️,
+
+Happy Monthsary!
+
+If you're reading this, it means you found the little surprise I made just for you. I know this isn't the biggest gift I could give, but I wanted to create something that would always remind you how much you mean to me.`,
+
+  2: `Thank you for being part of my life. 
+Thank you for all the laughs we've shared, 
+the late-night conversations, 
+the little moments that became unforgettable memories, 
+and the love you've shown me every single day.
+
+Baby`,
+
+  3: `Baby,
+
+Being with you has made my world brighter in ways I never imagined. 
+No matter how stressful or difficult my day is, 
+hearing your voice or seeing your smile instantly makes everything feel better.`,
+
+  4: `Thank you for believing in me when I doubt myself, 
+for being patient with me, 
+and for always making me feel loved.
+
+I know no relationship is perfect, 
+but I promise that I'll always choose us. 
+I want to keep growing with you, 
+creating more memories, 
+and celebrating many more monthsaries together.`,
+
+  5: `You truly are my safe place, 
+my happiness, 
+and one of the greatest blessings in my life.`,
+
+  6: `I hope this little surprise made you smile 
+because every line, every animation, 
+and every tiny detail was made with you in mind.
+
+Happy Monthsary, my love.
+
+I love you more than words could ever express, 
+and I hope you never forget how incredibly special you are to me.
+
+Thank you for loving me, supporting me, 
+and simply being you.
+
+Forever yours,
+
+❤️ Your Baby ❤️
+
+P.S.
+
+No matter what happens...
+
+I'll always choose you.
+
+I love you, Baby Kit. ❤️`
+};
+
+function unlock(){
+    const pass=document.getElementById("password").value;
+    if(pass===PASSWORD){
+        document.body.style.opacity="0";
+        setTimeout(()=>{
+            document.getElementById("login").style.display="none";
+            document.getElementById("main").style.display="block";
+            document.body.style.opacity="1";
+            typeWriter("letter1", messages[1]);
+        },800);
+    }else{
+        alert("Wrong password ❤️");
+    }
+}
+
+function typeWriter(elementId, text){
+    let i=0;
+    document.getElementById(elementId).innerHTML="";
+    (function writer(){
+        if(i<text.length){
+            let char=text.charAt(i);
+            if(char === "\n"){
+                document.getElementById(elementId).innerHTML += "<br>";
+            } else {
+                document.getElementById(elementId).innerHTML += char;
+            }
+            i++;
+            setTimeout(writer,20);
+        }
+    })();
+}
+
+function nextSlide(num){
+    document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+    document.getElementById("slide"+num).classList.add("active");
+    typeWriter("letter"+num, messages[num]);
+}
+
+function restart(){
+    document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+    document.getElementById("slide1").classList.add("active");
+    typeWriter("letter1", messages[1]);
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    const emojis=["❤️","💖","💕","💗","💘"];
+    heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*30)+"px";
+    heart.style.animationDuration=(4+Math.random()*6)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},10000);
+}
+setInterval(createHeart,250);
+
+document.getElementById("password").addEventListener("keypress",function(e){
+    if(e.key==="Enter"){unlock();}
+});
+</script>
+
+</body>
+</html>
